@@ -1,103 +1,51 @@
 /**
- * Core Capability Stack Data
- * Technologies and tools Geeta Poudel uses to build modern, responsive web experiences.
+ * Tech Stack Data Configuration
+ * Organized into the exact core categories for Geeta Poudel.
  */
 
-export const capabilityCategories = [
+export const techStackData = [
   {
     id: "frontend",
     category: "Frontend",
-    tagline: "Client-Side Engineering & UI",
-    skills: [
-      {
-        name: "React",
-        percentage: 90,
-        subtext: "Component Architecture & Hooks",
-        icon: "Atom"
-      },
-      {
-        name: "JavaScript (ES6+)",
-        percentage: 90,
-        subtext: "Modern Syntax, Async & DOM",
-        icon: "Zap"
-      },
-      {
-        name: "HTML5 & CSS3",
-        percentage: 90,
-        subtext: "Semantic Markup & Modern CSS",
-        icon: "Layout"
-      },
-      {
-        name: "Responsive Web Design",
-        percentage: 90,
-        subtext: "Mobile-First & Cross-Device UX",
-        icon: "Maximize2"
-      }
+    subtitle: "Interfaces & user experience",
+    items: [
+      { name: "React.js", key: "react", note: "Component UI & Hooks" },
+      { name: "JavaScript", key: "javascript", note: "ES6+ & Async Logic" },
+      { name: "HTML5", key: "html5", note: "Semantic Markup" },
+      { name: "CSS3", key: "css3", note: "Grid, Flexbox & Motion" },
+      { name: "Tailwind CSS", key: "tailwind", note: "Utility-First Styling" }
     ]
   },
   {
-    id: "backend-database",
-    category: "Backend & Database",
-    tagline: "Server Architecture & Data Persistence",
-    skills: [
-      {
-        name: "Node.js & Express",
-        percentage: 80,
-        subtext: "Server Middleware & Endpoints",
-        icon: "Server"
-      },
-      {
-        name: "MongoDB",
-        percentage: 80,
-        subtext: "NoSQL Schemas & Mongoose ODM",
-        icon: "Database"
-      },
-      {
-        name: "REST APIs",
-        percentage: 80,
-        subtext: "CRUD Design & Integration",
-        icon: "Network"
-      },
-      {
-        name: "SQL",
-        percentage: 70,
-        subtext: "Relational Queries & Schemas",
-        icon: "Layers"
-      }
+    id: "backend",
+    category: "Backend",
+    subtitle: "Servers & API architecture",
+    items: [
+      { name: "Node.js", key: "nodejs", note: "JavaScript Runtime" },
+      { name: "Express.js", key: "express", note: "Routing & Middleware" },
+      { name: "REST APIs", key: "rest", note: "CRUD & Integrations" }
     ]
   },
   {
-    id: "tools-workflow",
-    category: "Tools & Workflow",
-    tagline: "Developer Environment & Productivity",
-    skills: [
-      {
-        name: "Git & GitHub",
-        percentage: 85,
-        subtext: "Version Control & Repositories",
-        icon: "GitBranch"
-      },
-      {
-        name: "Vite",
-        percentage: 85,
-        subtext: "Fast Bundling & Dev Tooling",
-        icon: "Cpu"
-      },
-      {
-        name: "Figma",
-        percentage: 75,
-        subtext: "UI/UX & Wireframing",
-        icon: "Palette"
-      },
-      {
-        name: "Postman",
-        percentage: 75,
-        subtext: "API Testing & Verification",
-        icon: "Send"
-      }
+    id: "database",
+    category: "Database",
+    subtitle: "Data modeling & persistence",
+    items: [
+      { name: "MongoDB", key: "mongodb", note: "NoSQL Document Store" },
+      { name: "Mongoose", key: "mongoose", note: "ODM & Schema Validation" }
+    ]
+  },
+  {
+    id: "tools",
+    category: "Tools",
+    subtitle: "Workflow, testing & hosting",
+    items: [
+      { name: "Git", key: "git", note: "Version Control" },
+      { name: "GitHub", key: "github", note: "Source & Collaboration" },
+      { name: "VS Code", key: "vscode", note: "Primary Editor" },
+      { name: "Postman", key: "postman", note: "API Testing" },
+      { name: "Vercel", key: "vercel", note: "Frontend Deployment" },
+      { name: "Render", key: "render", note: "Backend Hosting" }
     ]
   }
 ];
-
-// For backward compatibility if referenced elsewhere
-export const skillsData = capabilityCategories;

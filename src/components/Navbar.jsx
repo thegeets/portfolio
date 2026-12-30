@@ -1,199 +1,197 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Mail } from "lucide-react";
-import { personalInfo } from "../data/personalInfo";
-import GPLogo from "./GPLogo";
+import { motion, AnimatePresence } from "framer-motion";
+import { Home, User, Layers, Briefcase, Route, Mail, Menu, X } from "lucide-react";
 
-const NAV_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Certificates", href: "#certificates" },
-  { label: "Contact", href: "#contact" }
+const NAV_ITEMS = [
+  { label: "Home", href: "#hero", id: "hero", icon: Home },
+  { label: "About", href: "#about", id: "about", icon: User },
+  { label: "Expertise", href: "#expertise", id: "expertise", icon: Layers },
+  { label: "Projects", href: "#projects", id: "projects", icon: Briefcase },
+  { label: "Journey", href: "#journey", id: "journey", icon: Route },
+  { label: "Contact", href: "#contact", id: "contact", icon: Mail }
 ];
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("hero");
+  const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("hero");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["hero", "about", "skills", "education", "experience", "projects", "certificates", "contact"];
+    const sectionIds = ["hero", "about", "expertise", "skills", "projects", "journey", "certificates", "github", "contact"];
     const elements = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!elements.length || typeof IntersectionObserver === "undefined") return;
 
-    if (elements.length === 0 || typeof IntersectionObserver === "undefined") return;
+    const mapToNav = {
+      hero: "hero",
+      about: "about",
+      expertise: "expertise",
+      skills: "expertise",
+      projects: "projects",
+      journey: "journey",
+      certificates: "journey",
+      github: "journey",
+      contact: "contact"
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length > 0) {
+          visible.sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          const id = visible[0].target.id;
+          setActiveId(mapToNav[id] || id);
+        }
       },
-      { rootMargin: "-20% 0px -55% 0px" }
+      { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
     );
 
     elements.forEach((el) => observer.observe(el));
-
-    return () => {
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
     };
-
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (menuOpen) window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [mobileMenuOpen]);
+  }, [menuOpen]);
 
-  const handleNavClick = (e, href) => {
+  const scrollTo = (e, href) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const isMobile = window.innerWidth <= 768;
-      const headerOffset = isMobile ? 65 : 80;
-      const offsetTop = target.offsetTop - headerOffset;
-      window.scrollTo({
-        top: Math.max(0, offsetTop),
-        behavior: "smooth"
-      });
+    setMenuOpen(false);
+    const el = document.querySelector(href);
+    if (el) {
+      const top = el.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
     }
   };
 
   return (
-    <header className={`navbar-header ${isScrolled ? "navbar-scrolled" : ""}`}>
-      <div className="navbar-container">
-        {/* Brand Logo with GP Monogram */}
-        <a
-          href="#hero"
-          className="navbar-brand"
-          onClick={(e) => handleNavClick(e, "#hero")}
-          aria-label="Geeta Poudel Home"
-        >
-          <GPLogo size={34} showText={true} />
-        </a>
-
-        {/* Desktop Navigation Links */}
-        <nav className="desktop-nav" aria-label="Main Navigation">
-          <ul className="nav-list">
-            {NAV_LINKS.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <li key={link.href} className="nav-item">
-                  <a
-                    href={link.href}
-                    className={`nav-link ${isActive ? "nav-link-active" : ""}`}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                  >
-                    {link.label}
-                    {isActive && <span className="active-pill" />}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        {/* Desktop Action Buttons */}
-        <div className="navbar-actions">
+    <>
+      <header className={`site-header ${scrolled ? "site-header-scrolled" : ""}`}>
+        <div className="site-header-inner">
+          {/* Left: Minimal GP Monogram */}
           <a
-            href="#contact"
-            onClick={(e) => handleNavClick(e, "#contact")}
-            className="btn btn-nav-cta"
-            aria-label="Contact Geeta Poudel"
+            href="#hero"
+            className="site-brand"
+            onClick={(e) => scrollTo(e, "#hero")}
+            aria-label="Geeta Poudel home"
           >
-            <Mail size={14} />
-            <span>Get in Touch</span>
+            <span className="site-brand-mark" aria-hidden="true">
+              <span className="mark-g">G</span>
+              <span className="mark-p">P</span>
+            </span>
           </a>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer Menu */}
-      <div className={`mobile-menu-drawer ${mobileMenuOpen ? "drawer-open" : ""}`} aria-hidden={!mobileMenuOpen}>
-        <div className="mobile-menu-backdrop" onClick={() => setMobileMenuOpen(false)} />
-
-        <div className="mobile-menu-panel">
-          <div className="mobile-panel-header">
-            <div className="navbar-brand">
-              <GPLogo size={32} showText={true} />
-            </div>
-            <button
-              type="button"
-              className="mobile-close-btn"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label="Close menu"
-            >
-              <X size={22} />
-            </button>
-          </div>
-
-          <nav className="mobile-nav" aria-label="Mobile Navigation">
-            <ul className="mobile-nav-list">
-              {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.href.substring(1);
-                return (
-                  <li key={link.href} className="mobile-nav-item">
-                    <a
-                      href={link.href}
-                      className={`mobile-nav-link ${isActive ? "mobile-nav-link-active" : ""}`}
-                      onClick={(e) => handleNavClick(e, link.href)}
-                    >
-                      <span>{link.label}</span>
-                      {isActive && <span className="mobile-active-indicator" />}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+          {/* Center: Floating Glass Pill Navigation */}
+          <nav className="pill-nav" aria-label="Primary Navigation">
+            {NAV_ITEMS.map(({ label, href, id, icon: Icon }) => {
+              const isActive = activeId === id;
+              return (
+                <a
+                  key={id}
+                  href={href}
+                  onClick={(e) => scrollTo(e, href)}
+                  className={`pill-nav-link ${isActive ? "is-active" : ""}`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-pill-bg"
+                      className="pill-nav-active-bg"
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    />
+                  )}
+                  <Icon size={14} className="pill-nav-icon" />
+                  <span>{label}</span>
+                </a>
+              );
+            })}
           </nav>
 
-          <div className="mobile-panel-footer">
+          {/* Right: Compact Mobile Toggle / Desktop Spacer */}
+          <div className="site-header-right">
             <a
               href="#contact"
-              className="btn btn-primary w-full justify-center"
-              onClick={(e) => handleNavClick(e, "#contact")}
+              onClick={(e) => scrollTo(e, "#contact")}
+              className="header-cta-mini"
             >
-              <Mail size={16} />
-              <span>Get in Touch</span>
+              <span className="status-dot-sm" aria-hidden="true" />
+              <span>Hire Me</span>
             </a>
+
+            <button
+              type="button"
+              className="mobile-nav-toggle"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Mobile Navigation Sheet */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="mobile-sheet-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setMenuOpen(false)}
+          >
+            <motion.nav
+              className="mobile-sheet"
+              aria-label="Mobile Navigation"
+              initial={{ y: -24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -20, opacity: 0 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="mobile-sheet-links">
+                {NAV_ITEMS.map(({ label, href, id, icon: Icon }) => {
+                  const isActive = activeId === id;
+                  return (
+                    <a
+                      key={id}
+                      href={href}
+                      onClick={(e) => scrollTo(e, href)}
+                      className={`mobile-sheet-link ${isActive ? "is-active" : ""}`}
+                    >
+                      <Icon size={17} />
+                      <span>{label}</span>
+                    </a>
+                  );
+                })}
+              </div>
+              <a
+                href="#contact"
+                onClick={(e) => scrollTo(e, "#contact")}
+                className="mobile-sheet-cta"
+              >
+                <span className="status-dot-sm" aria-hidden="true" />
+                <span>Start a Conversation</span>
+              </a>
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

@@ -1,65 +1,55 @@
 /* ==========================================================================
-   DESIGN TOKENS & BASE CSS SYSTEM
-   Geeta Poudel — Developer Portfolio
+   DESIGN TOKENS & BASE RESET
+   Geeta Poudel — Obsidian Cosmos Design System
    ========================================================================== */
 
 :root {
-  /* Color Palette */
-  --bg-main: #0B0B0F;
-  --bg-surface: #111116;
-  --bg-surface-elevated: #16161F;
-  --bg-card: #15151C;
-  --bg-card-glass: rgba(21, 21, 28, 0.82);
-  --bg-card-hover: #1A1A24;
-  --bg-glass: rgba(17, 17, 22, 0.78);
-  
-  /* Refined Accent: Rose / Fuchsia / Violet */
-  --accent-primary: #D946EF;
-  --accent-light: #E879F9;
-  --accent-dark: #C026D3;
-  --accent-gradient: linear-gradient(135deg, #F472B6 0%, #D946EF 50%, #A855F7 100%);
-  --accent-glow: rgba(217, 70, 239, 0.28);
-  --accent-cyan: #38BDF8;
-  --accent-cyan-glow: rgba(56, 189, 248, 0.20);
-  
-  /* Text Colors */
-  --text-primary: #F5F5F7;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
-  --text-accent: #E879F9;
+  /* Deep obsidian & charcoal surfaces */
+  --bg-void: #050508;
+  --bg-surface: #0a0a12;
+  --bg-surface-elevated: #10101c;
+  --bg-glass: rgba(12, 12, 22, 0.62);
+  --bg-glass-strong: rgba(11, 11, 20, 0.84);
 
-  /* Borders & Dividers */
+  /* Brand accents: subtle violet, indigo & electric blue */
+  --accent-violet: #8b5cf6;
+  --accent-lavender: #c4b5fd;
+  --accent-indigo: #6366f1;
+  --accent-blue: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-gradient: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 42%, #6366f1 70%, #38bdf8 100%);
+  --accent-btn-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #0ea5e9 100%);
+
+  /* Typography colors */
+  --text-primary: #f8fafc;
+  --text-secondary: #a1a7b8;
+  --text-muted: #70768a;
+
+  /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(255, 255, 255, 0.10);
-  --border-hover: rgba(217, 70, 239, 0.45);
-  --border-focus: rgba(217, 70, 239, 0.65);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(139, 92, 246, 0.42);
 
-  /* Shadows & Glows */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 32px rgba(217, 70, 239, 0.22);
-
-  /* Typography */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', var(--font-sans);
-  --font-mono: 'JetBrains Mono', monospace;
+  /* Typography families */
+  --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   /* Radii */
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-xl: 28px;
-  --radius-full: 9999px;
+  --radius-pill: 9999px;
 
-  /* Transitions */
-  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-smooth: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Shadows */
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.55);
+  --shadow-glow-btn: 0 10px 32px rgba(99, 102, 241, 0.32), 0 0 0 1px rgba(196, 181, 253, 0.25) inset;
 }
 
-/* Reset & Box Sizing */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -70,58 +60,79 @@ html {
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  background-color: var(--bg-void);
   width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--bg-main);
+  background-color: var(--bg-void);
   color: var(--text-primary);
   line-height: 1.65;
-  overflow-x: hidden;
-  position: relative;
   min-height: 100vh;
   width: 100%;
-  max-width: 100vw;
-}
-
-img, svg, video, canvas, audio, iframe, embed, object {
   max-width: 100%;
-  height: auto;
+  overflow-x: clip;
 }
 
-h1, h2, h3, h4, h5, h6 {
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
+  letter-spacing: -0.025em;
 }
 
-/* Focus styling */
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
 :focus-visible {
-  outline: 2px solid var(--accent-light);
+  outline: 2px solid var(--accent-blue);
   outline-offset: 3px;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1C1C24;
-  border-radius: 5px;
-  border: 2px solid var(--bg-main);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
-}
-
-/* Selection */
 ::selection {
-  background: rgba(217, 70, 239, 0.35);
-  color: #FDF4FF;
+  background: rgba(139, 92, 246, 0.35);
+  color: #ffffff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+  background: #1b1b2b;
+  border: 2px solid var(--bg-void);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-violet);
 }

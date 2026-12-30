@@ -1,135 +1,87 @@
 import { motion } from "framer-motion";
-import { User, MapPin, Mail, Sparkles, Code2, Layers, Cpu, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { MapPin, GraduationCap, Code2, Sparkles } from "lucide-react";
+import BentoCard from "../components/BentoCard";
 import { personalInfo } from "../data/personalInfo";
+import profilePhoto from "../assets/geeta-profile.jpg";
+
+const HIGHLIGHT_ICONS = [MapPin, GraduationCap, Sparkles, Code2];
 
 export default function About() {
   return (
-    <section id="about" className="section-container about-section">
-      {/* Section Header */}
-      <div className="section-header text-center">
-        <div className="section-badge">
-          <User size={14} className="badge-icon" />
-          <span>About Me</span>
+    <section id="about" className="portfolio-section" aria-label="About Me">
+      <div className="section-inner">
+        <motion.div
+          className="section-heading-block"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span className="section-eyebrow">
+            <span className="eyebrow-num">{personalInfo.about.index}</span>
+            <span className="eyebrow-sep">/</span>
+            <span>{personalInfo.about.label}</span>
+          </span>
+          <h2 className="section-title">{personalInfo.about.title}</h2>
+        </motion.div>
+
+        <div className="about-bento-grid">
+          {/* Portrait Card */}
+          <BentoCard className="about-photo-card" spotlightColor="rgba(99, 102, 241, 0.22)">
+            <div className="about-photo-frame">
+              <img
+                src={profilePhoto}
+                alt="Portrait of Geeta Poudel"
+                className="about-photo-img"
+                loading="lazy"
+              />
+              <div className="about-photo-overlay" aria-hidden="true" />
+              <div className="about-photo-caption">
+                <div className="caption-top">
+                  <span className="status-beacon" aria-hidden="true" />
+                  <span>{personalInfo.location}</span>
+                </div>
+                <p className="caption-name">{personalInfo.name}</p>
+                <p className="caption-role">BSc CSIT · SOCH College of IT</p>
+              </div>
+            </div>
+          </BentoCard>
+
+          {/* Bio & Facts Column */}
+          <div className="about-right-stack">
+            <BentoCard className="about-bio-card" delay={0.08}>
+              <div className="bio-paragraphs">
+                {personalInfo.about.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="bio-text">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </BentoCard>
+
+            <div className="about-highlights-grid">
+              {personalInfo.about.highlights.map((item, idx) => {
+                const Icon = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length];
+                return (
+                  <BentoCard
+                    key={item.label}
+                    className="about-mini-card"
+                    delay={0.12 + idx * 0.05}
+                    spotlightColor={
+                      idx % 2 === 0 ? "rgba(139, 92, 246, 0.16)" : "rgba(56, 189, 248, 0.14)"
+                    }
+                  >
+                    <div className="about-mini-icon">
+                      <Icon size={17} />
+                    </div>
+                    <span className="about-mini-label">{item.label}</span>
+                    <span className="about-mini-value">{item.value}</span>
+                  </BentoCard>
+                );
+              })}
+            </div>
+          </div>
         </div>
-        <h2 className="section-title">About Me</h2>
-        <p className="section-subtitle">
-          A little about how I work
-        </p>
-      </div>
-
-      <div className="about-grid">
-        {/* Main Bio Card */}
-        <motion.div
-          className="about-main-card"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="about-bio-content">
-            <h3 className="about-heading">
-              Building modern, user-focused web experiences with React & MERN
-            </h3>
-            
-            <p className="about-text">
-              {personalInfo.about.bio}
-            </p>
-
-            {/* Quick Details Chips */}
-            <div className="about-info-chips">
-              <div className="info-chip">
-                <MapPin size={16} className="chip-icon" />
-                <div className="chip-text">
-                  <span className="chip-label">Location</span>
-                  <span className="chip-val">{personalInfo.about.location}</span>
-                </div>
-              </div>
-
-              <div className="info-chip">
-                <Mail size={16} className="chip-icon" />
-                <div className="chip-text">
-                  <span className="chip-label">Email</span>
-                  <a href={`mailto:${personalInfo.about.email}`} className="chip-val email-chip">
-                    {personalInfo.about.email}
-                  </a>
-                </div>
-              </div>
-
-              <div className="info-chip">
-                <Sparkles size={16} className="chip-icon text-accent" />
-                <div className="chip-text">
-                  <span className="chip-label">Current Status</span>
-                  <span className="chip-val text-accent-highlight">{personalInfo.about.status}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Core Values / Work Principles */}
-            <div className="about-keypoints">
-              <div className="keypoint-item">
-                <CheckCircle2 size={18} className="keypoint-icon" />
-                <span>Responsive, accessible, and mobile-first frontend engineering</span>
-              </div>
-              <div className="keypoint-item">
-                <CheckCircle2 size={18} className="keypoint-icon" />
-                <span>Modular React architecture, custom hooks & clean component state</span>
-              </div>
-              <div className="keypoint-item">
-                <CheckCircle2 size={18} className="keypoint-icon" />
-                <span>Structured REST APIs with Node.js, Express, and MongoDB</span>
-              </div>
-              <div className="keypoint-item">
-                <CheckCircle2 size={18} className="keypoint-icon" />
-                <span>Clean Git version control workflows and cloud deployments</span>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Highlights Cards Column */}
-        <motion.div
-          className="about-highlights-col"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-        >
-          <div className="highlight-card">
-            <div className="highlight-icon-box">
-              <Code2 size={22} className="highlight-icon" />
-            </div>
-            <div className="highlight-text-box">
-              <h4 className="highlight-title">Frontend Engineering</h4>
-              <p className="highlight-desc">
-                Building responsive, interactive user interfaces with React, JavaScript (ES6+), and CSS design patterns.
-              </p>
-            </div>
-          </div>
-
-          <div className="highlight-card">
-            <div className="highlight-icon-box">
-              <Layers size={22} className="highlight-icon" />
-            </div>
-            <div className="highlight-text-box">
-              <h4 className="highlight-title">MERN Stack Workflow</h4>
-              <p className="highlight-desc">
-                Developing full-stack applications connecting React frontends with Node.js, Express servers, and MongoDB.
-              </p>
-            </div>
-          </div>
-
-          <div className="highlight-card">
-            <div className="highlight-icon-box">
-              <Cpu size={22} className="highlight-icon" />
-            </div>
-            <div className="highlight-text-box">
-              <h4 className="highlight-title">Hands-on Project Builder</h4>
-              <p className="highlight-desc">
-                Continuously improving developer workflows, debugging skills, and learning modern best practices.
-              </p>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

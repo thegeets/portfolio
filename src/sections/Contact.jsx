@@ -1,280 +1,277 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Send, CheckCircle2, Copy, MessageSquare, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
+import { Mail, Copy, Check, ArrowUpRight, Send, CheckCircle2 } from "lucide-react";
 import { GithubIcon, LinkedinIcon, FacebookIcon, InstagramIcon } from "../components/Icons";
+import MagneticButton from "../components/MagneticButton";
+import BentoCard from "../components/BentoCard";
 import { personalInfo } from "../data/personalInfo";
-import Button from "../components/Button";
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: ""
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (error) setError("");
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(personalInfo.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+  const handleCopy = () => {
+    navigator.clipboard?.writeText(personalInfo.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2400);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setError("Please fill in your name, email, and message.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      setError("Please enter a valid email address.");
       return;
     }
 
-    setIsSubmitting(true);
+    const subject = encodeURIComponent(
+      formData.subject.trim() || `Portfolio Inquiry from ${formData.name.trim()}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\nMessage:\n${formData.message.trim()}`
+    );
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      const subject = encodeURIComponent(`Project / Inquiry from ${formData.name}`);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nProject Scope & Message:\n${formData.message}`
-      );
-      window.open(`mailto:${personalInfo.email}?subject=${subject}&body=${body}`, "_blank");
-    }, 500);
+    window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setSent(true);
   };
 
   return (
-    <section id="contact" className="section-container contact-section">
-      <div className="section-header text-center">
-        <div className="section-badge">
-          <MessageSquare size={14} className="badge-icon" />
-          <span>Get In Touch</span>
-        </div>
-        <h2 className="section-title">Get In Touch</h2>
-        <p className="section-subtitle">
-          Let's talk about a project or opportunity
-        </p>
-      </div>
-
-      <div className="contact-grid">
-        {/* Left Column: Direct Contact Info & Socials */}
+    <section id="contact" className="portfolio-section" aria-label="Contact">
+      <div className="section-inner">
         <motion.div
-          className="contact-info-col"
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
+          className="section-heading-block centered"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="contact-info-card">
-            <h3 className="contact-info-title">Let's Connect</h3>
-            <p className="contact-info-desc">
-              I'm open to internship, junior developer, and suitable freelance opportunities. If you'd like to discuss a project or opportunity, feel free to reach out.
-            </p>
+          <span className="section-eyebrow">
+            <span className="eyebrow-num">08</span>
+            <span className="eyebrow-sep">/</span>
+            <span>CONTACT</span>
+          </span>
+          <h2 className="section-title">
+            Let&apos;s build something <span className="text-gradient-accent">together.</span>
+          </h2>
+          <p className="section-subtitle">
+            Open to internships, junior full-stack opportunities, and interesting web collaborations.
+          </p>
+        </motion.div>
 
-            {/* Email Box with Copy Button */}
-            <div className="contact-email-box">
-              <div className="email-icon-wrapper">
-                <Mail size={22} className="text-accent" />
+        <div className="contact-bento-grid">
+          {/* Left: Direct Channels */}
+          <div className="contact-left-stack">
+            <BentoCard className="contact-email-card" spotlightColor="rgba(139, 92, 246, 0.22)">
+              <div className="email-card-top">
+                <span className="email-card-label">
+                  <Mail size={14} />
+                  <span>Direct Email</span>
+                </span>
+                <span className="timeline-badge badge-live">
+                  <span className="status-beacon sm" aria-hidden="true" />
+                  <span>AVAILABLE</span>
+                </span>
               </div>
-              <div className="email-details">
-                <span className="email-label">Email Address</span>
-                <a href={personalInfo.emailLink} className="email-value">
-                  {personalInfo.email}
+
+              <a href={personalInfo.emailLink} className="email-display-link">
+                {personalInfo.email}
+              </a>
+
+              <div className="email-card-actions">
+                <button type="button" className="btn-glass-secondary btn-sm" onClick={handleCopy}>
+                  {copied ? <Check size={14} className="copy-ok" /> : <Copy size={14} />}
+                  <span>{copied ? "Copied" : "Copy Email"}</span>
+                </button>
+                <a href={personalInfo.emailLink} className="btn-primary-glow btn-sm">
+                  <span>Open Mail App</span>
+                  <ArrowUpRight size={14} />
                 </a>
               </div>
-              <button
-                type="button"
-                className="copy-email-btn"
-                onClick={handleCopyEmail}
-                title="Copy email to clipboard"
-                aria-label="Copy email address"
-              >
-                {copiedEmail ? <CheckCircle2 size={16} className="text-green" /> : <Copy size={16} />}
-                <span>{copiedEmail ? "Copied" : "Copy"}</span>
-              </button>
-            </div>
+            </BentoCard>
 
-            {/* Location & Status Meta */}
-            <div className="contact-meta-cards">
-              <div className="contact-meta-item">
-                <MapPin size={18} className="meta-icon" />
-                <div>
-                  <span className="meta-label">Location</span>
-                  <span className="meta-value">{personalInfo.location}</span>
-                </div>
-              </div>
-
-              <div className="contact-meta-item">
-                <Sparkles size={18} className="meta-icon text-accent" />
-                <div>
-                  <span className="meta-label">Status</span>
-                  <span className="meta-value text-accent-highlight">{personalInfo.status}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Network Channels */}
-            <div className="contact-socials-group">
-              <span className="socials-group-title">Connect on Socials</span>
-              <div className="contact-social-cards">
+            <BentoCard className="contact-socials-card" delay={0.08}>
+              <span className="socials-card-heading">Find me online</span>
+              <div className="social-cards-list">
                 <a
                   href={personalInfo.socials.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-card-item"
+                  className="social-row-link"
                 >
-                  <div className="social-card-left">
-                    <GithubIcon size={18} />
-                    <span className="social-card-name">GitHub</span>
+                  <span className="social-row-icon">
+                    <GithubIcon size={17} />
+                  </span>
+                  <div className="social-row-meta">
+                    <span className="social-row-name">GitHub</span>
+                    <span className="social-row-handle">@thegeets</span>
                   </div>
-                  <ArrowUpRight size={15} className="social-arrow" />
+                  <ArrowUpRight size={15} className="social-row-arrow" />
                 </a>
 
                 <a
                   href={personalInfo.socials.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-card-item"
+                  className="social-row-link"
                 >
-                  <div className="social-card-left">
-                    <LinkedinIcon size={18} />
-                    <span className="social-card-name">LinkedIn</span>
+                  <span className="social-row-icon">
+                    <LinkedinIcon size={16} />
+                  </span>
+                  <div className="social-row-meta">
+                    <span className="social-row-name">LinkedIn</span>
+                    <span className="social-row-handle">Geeta Poudel</span>
                   </div>
-                  <ArrowUpRight size={15} className="social-arrow" />
-                </a>
-
-                <a
-                  href={personalInfo.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-card-item"
-                >
-                  <div className="social-card-left">
-                    <InstagramIcon size={18} />
-                    <span className="social-card-name">Instagram</span>
-                  </div>
-                  <ArrowUpRight size={15} className="social-arrow" />
+                  <ArrowUpRight size={15} className="social-row-arrow" />
                 </a>
 
                 <a
                   href={personalInfo.socials.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="social-card-item"
+                  className="social-row-link"
                 >
-                  <div className="social-card-left">
-                    <FacebookIcon size={18} />
-                    <span className="social-card-name">Facebook</span>
+                  <span className="social-row-icon">
+                    <FacebookIcon size={16} />
+                  </span>
+                  <div className="social-row-meta">
+                    <span className="social-row-name">Facebook</span>
+                    <span className="social-row-handle">geeta.poudel.5621</span>
                   </div>
-                  <ArrowUpRight size={15} className="social-arrow" />
+                  <ArrowUpRight size={15} className="social-row-arrow" />
+                </a>
+
+                <a
+                  href={personalInfo.socials.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-row-link"
+                >
+                  <span className="social-row-icon">
+                    <InstagramIcon size={16} />
+                  </span>
+                  <div className="social-row-meta">
+                    <span className="social-row-name">Instagram</span>
+                    <span className="social-row-handle">@geets.poudel</span>
+                  </div>
+                  <ArrowUpRight size={15} className="social-row-arrow" />
                 </a>
               </div>
-            </div>
+            </BentoCard>
           </div>
-        </motion.div>
 
-        {/* Right Column: Clean Form */}
-        <motion.div
-          className="contact-form-col"
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="contact-form-card">
-            <h3 className="form-card-title">Send a Message</h3>
-            <p className="form-card-desc">
-              Have a question or project in mind? Leave your details below and I'll get back to you promptly.
-            </p>
+          {/* Right: Clean Contact Form (Mailto-backed, no fake backend) */}
+          <BentoCard className="contact-form-bento" delay={0.1} spotlightColor="rgba(56, 189, 248, 0.16)">
+            <div className="form-card-head">
+              <div className="window-dots" aria-hidden="true">
+                <span className="wdot wdot-red" />
+                <span className="wdot wdot-yellow" />
+                <span className="wdot wdot-green" />
+              </div>
+              <span className="form-card-filename">contact.message</span>
+            </div>
 
-            {submitted ? (
-              <div className="form-success-alert">
-                <CheckCircle2 size={36} className="success-icon" />
-                <h4 className="success-title">Message Ready & Prepared!</h4>
-                <p className="success-desc">
-                  Thank you for reaching out, {formData.name}. Your message has been prepared for email transmission.
+            {sent ? (
+              <div className="form-success-panel">
+                <div className="success-icon-ring">
+                  <CheckCircle2 size={28} />
+                </div>
+                <h3>Email draft opened</h3>
+                <p>
+                  Thanks, {formData.name}. Your message has been pre-filled in your default mail client so you can send it directly to {personalInfo.email}.
                 </p>
-                <Button
-                  variant="outline"
-                  size="sm"
+                <button
+                  type="button"
+                  className="btn-glass-secondary btn-sm"
                   onClick={() => {
-                    setSubmitted(false);
-                    setFormData({ name: "", email: "", message: "" });
+                    setSent(false);
+                    setFormData({ name: "", email: "", subject: "", message: "" });
                   }}
                 >
-                  Send Another Message
-                </Button>
+                  Write Another Message
+                </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="contact-form" noValidate>
-                {/* Name */}
-                <div className="form-group">
-                  <label htmlFor="contact-name" className="form-label">
-                    Your Name <span className="label-required">*</span>
+              <form className="contact-form" onSubmit={handleSubmit} noValidate>
+                <div className="form-grid-2">
+                  <label className="field-group">
+                    <span className="field-label">Name *</span>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your name"
+                      className="field-control"
+                      required
+                    />
                   </label>
+                  <label className="field-group">
+                    <span className="field-label">Email *</span>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="you@example.com"
+                      className="field-control"
+                      required
+                    />
+                  </label>
+                </div>
+
+                <label className="field-group">
+                  <span className="field-label">Subject</span>
                   <input
                     type="text"
-                    id="contact-name"
-                    name="name"
-                    required
-                    value={formData.name}
+                    name="subject"
+                    value={formData.subject}
                     onChange={handleChange}
-                    placeholder="e.g. John Doe"
-                    className="form-input"
+                    placeholder="Project collaboration, internship, or hello"
+                    className="field-control"
                   />
-                </div>
+                </label>
 
-                {/* Email */}
-                <div className="form-group">
-                  <label htmlFor="contact-email" className="form-label">
-                    Email Address <span className="label-required">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="e.g. name@example.com"
-                    className="form-input"
-                  />
-                </div>
-
-                {/* What are you trying to build? */}
-                <div className="form-group">
-                  <label htmlFor="contact-message" className="form-label">
-                    What are you trying to build? <span className="label-required">*</span>
-                  </label>
+                <label className="field-group">
+                  <span className="field-label">Message *</span>
                   <textarea
-                    id="contact-message"
                     name="message"
-                    required
                     rows={5}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell me about your project, idea, or inquiry..."
-                    className="form-textarea"
+                    placeholder="Tell me a bit about what you're building or looking for..."
+                    className="field-control field-textarea"
+                    required
                   />
-                </div>
+                </label>
 
-                <Button
-                  type="submit"
-                  variant="primary"
-                  size="lg"
-                  icon={Send}
-                  iconPosition="right"
-                  disabled={isSubmitting}
-                  className="w-full justify-center"
-                >
-                  {isSubmitting ? "Preparing..." : "Send Message"}
-                </Button>
+                {error && (
+                  <p className="form-error-msg" role="alert">
+                    {error}
+                  </p>
+                )}
+
+                <div className="form-footer-row">
+                  <span className="form-hint">Opens your email client pre-filled</span>
+                  <MagneticButton type="submit" className="btn-primary-glow btn-sm">
+                    <Send size={14} />
+                    <span>Send Message</span>
+                  </MagneticButton>
+                </div>
               </form>
             )}
-          </div>
-        </motion.div>
+          </BentoCard>
+        </div>
       </div>
     </section>
   );

@@ -1,235 +1,107 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import {
-  Code2,
-  Cpu,
-  Layers,
-  Server,
-  Database,
-  Wrench,
-  Atom,
-  Zap,
-  Layout,
-  Maximize2,
-  Network,
-  GitBranch,
-  Palette,
-  Send
-} from "lucide-react";
-import { capabilityCategories } from "../data/skills";
-import TechBackgroundCanvas from "../components/TechBackgroundCanvas";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { TechLogo } from "../components/Icons";
+import BentoCard from "../components/BentoCard";
+import { techStackData } from "../data/skills";
 
-const iconComponentMap = {
-  Atom,
-  Zap,
-  Layout,
-  Maximize2,
-  Server,
-  Database,
-  Network,
-  Layers,
-  GitBranch,
-  Cpu,
-  Palette,
-  Send
-};
-
-const categoryIconMap = {
-  Frontend: Layout,
-  "Backend & Database": Server,
-  "Tools & Workflow": Wrench
-};
-
-function AnimatedNumber({ target, inView, duration = 1.2 }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-
-    let startTime = null;
-    let animationFrame;
-
-    const updateCount = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-      const currentVal = Math.floor(easeProgress * target);
-
-      setCount(currentVal);
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(updateCount);
-      } else {
-        setCount(target);
-      }
-    };
-
-    animationFrame = requestAnimationFrame(updateCount);
-
-    return () => {
-      if (animationFrame) cancelAnimationFrame(animationFrame);
-    };
-  }, [inView, target, duration]);
-
-  return <span className="counter-value">{count}%</span>;
-}
+const FILTER_TABS = ["All", "Frontend", "Backend", "Database", "Tools"];
 
 export default function Skills() {
-  const sectionRef = useRef(null);
-  const isInView = useInView(sectionRef, { once: true, margin: "-80px 0px" });
-  const isCanvasVisible = useInView(sectionRef, { margin: "200px 0px" });
-  const [activeCategory, setActiveCategory] = useState("all");
+  const [activeTab, setActiveTab] = useState("All");
 
-  const filteredCategories =
-    activeCategory === "all"
-      ? capabilityCategories
-      : capabilityCategories.filter((cat) => cat.id === activeCategory);
-
-  const totalSkills = capabilityCategories.reduce(
-    (sum, cat) => sum + cat.skills.length,
-    0
-  );
+  const visibleCategories =
+    activeTab === "All"
+      ? techStackData
+      : techStackData.filter((cat) => cat.category === activeTab);
 
   return (
-    <section
-      id="skills"
-      ref={sectionRef}
-      className="core-capability-section"
-      aria-label="Core Capability Stack"
-    >
-      <TechBackgroundCanvas isVisible={isCanvasVisible} />
-
-      <div className="section-container capability-container">
+    <section id="skills" className="portfolio-section" aria-label="Tech Stack">
+      <div className="section-inner">
         <motion.div
-          className="section-header text-center"
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="section-heading-row"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="section-badge tech-badge">
-            <Cpu size={14} className="badge-icon tech-glow-icon" />
-            <span>Core Capability Stack</span>
+          <div className="section-heading-block compact">
+            <span className="section-eyebrow">
+              <span className="eyebrow-num">03</span>
+              <span className="eyebrow-sep">/</span>
+              <span>TECH STACK</span>
+            </span>
+            <h2 className="section-title">Tools &amp; technologies.</h2>
           </div>
-          <h2 className="section-title">Core Capability Stack</h2>
-          <p className="section-subtitle">
-            Technologies and tools I use to build modern, responsive web experiences.
-          </p>
+
+          <div className="stack-filter-bar" role="tablist" aria-label="Filter tech stack">
+            {FILTER_TABS.map((tab) => {
+              const isSelected = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`stack-filter-btn ${isSelected ? "is-selected" : ""}`}
+                  onClick={() => setActiveTab(tab)}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="stack-filter-pill"
+                      className="stack-filter-active-bg"
+                      transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    />
+                  )}
+                  <span>{tab}</span>
+                </button>
+              );
+            })}
+          </div>
         </motion.div>
 
-        <motion.div
-          className="capability-filter-tabs"
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-        >
-          <button
-            type="button"
-            className={`filter-tab-btn ${activeCategory === "all" ? "active" : ""}`}
-            onClick={() => setActiveCategory("all")}
-          >
-            <span>All Capabilities</span>
-            <span className="filter-count">{totalSkills}</span>
-          </button>
-          {capabilityCategories.map((cat) => {
-            const CatIcon = categoryIconMap[cat.category] || Layers;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                className={`filter-tab-btn ${activeCategory === cat.id ? "active" : ""}`}
-                onClick={() => setActiveCategory(cat.id)}
-              >
-                <CatIcon size={14} />
-                <span>{cat.category}</span>
-                <span className="filter-count">{cat.skills.length}</span>
-              </button>
-            );
-          })}
-        </motion.div>
-
-        <div className="skill-box-groups">
-          {filteredCategories.map((categoryGroup, catIdx) => {
-            const CategoryIcon = categoryIconMap[categoryGroup.category] || Layers;
-
-            return (
+        <div className="stack-categories-grid">
+          <AnimatePresence mode="popLayout">
+            {visibleCategories.map((category) => (
               <motion.div
-                key={categoryGroup.id}
-                className="skill-box-group"
-                initial={{ opacity: 0, y: 25 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 }}
-                transition={{
-                  duration: 0.6,
-                  delay: 0.1 + catIdx * 0.1,
-                  ease: [0.16, 1, 0.3, 1]
-                }}
+                key={category.id}
+                layout
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className={visibleCategories.length === 1 ? "stack-single-span" : ""}
               >
-                <div className="skill-box-group-header">
-                  <div className="capability-cat-icon-box">
-                    <CategoryIcon size={20} className="cat-icon" />
+                <BentoCard className="stack-category-card">
+                  <div className="stack-category-head">
+                    <div>
+                      <h3 className="stack-category-title">{category.category}</h3>
+                      <p className="stack-category-sub">{category.subtitle}</p>
+                    </div>
+                    <span className="stack-count-badge">{category.items.length}</span>
                   </div>
-                  <div>
-                    <h3 className="capability-cat-title">{categoryGroup.category}</h3>
-                    <p className="capability-cat-tagline">{categoryGroup.tagline}</p>
-                  </div>
-                </div>
 
-                <div className="skill-boxes-grid">
-                  {categoryGroup.skills.map((skill, sIdx) => {
-                    const SkillIcon = iconComponentMap[skill.icon] || Code2;
-
-                    return (
-                      <motion.article
-                        key={skill.name}
-                        className="skill-box"
-                        initial={{ opacity: 0, y: 18 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-                        transition={{
-                          duration: 0.45,
-                          delay: 0.12 + catIdx * 0.08 + sIdx * 0.05
-                        }}
+                  <div className="stack-items-grid">
+                    {category.items.map((tech) => (
+                      <motion.div
+                        key={tech.name}
+                        className="tech-tile"
+                        whileHover={{ y: -3 }}
+                        transition={{ type: "spring", stiffness: 400, damping: 24 }}
                       >
-                        <div className="skill-box-top">
-                          <div className="skill-box-icon">
-                            <SkillIcon size={20} />
-                          </div>
-                          <div className="skill-percentage-badge">
-                            <AnimatedNumber
-                              target={skill.percentage}
-                              inView={isInView}
-                              duration={1.2}
-                            />
-                          </div>
+                        <div className="tech-tile-icon">
+                          <TechLogo name={tech.key} size={22} />
                         </div>
-
-                        <h4 className="skill-box-name">{skill.name}</h4>
-                        <p className="skill-box-subtext">{skill.subtext}</p>
-
-                        <div
-                          className="tech-progress-track skill-box-track"
-                          role="progressbar"
-                          aria-valuenow={skill.percentage}
-                          aria-valuemin="0"
-                          aria-valuemax="100"
-                          aria-label={`${skill.name} proficiency ${skill.percentage}%`}
-                        >
-                          <motion.div
-                            className="tech-progress-fill"
-                            initial={{ width: 0 }}
-                            animate={isInView ? { width: `${skill.percentage}%` } : { width: 0 }}
-                            transition={{
-                              duration: 1.25,
-                              delay: 0.2 + sIdx * 0.06,
-                              ease: [0.16, 1, 0.3, 1]
-                            }}
-                          />
+                        <div className="tech-tile-meta">
+                          <span className="tech-tile-name">{tech.name}</span>
+                          <span className="tech-tile-note">{tech.note}</span>
                         </div>
-                      </motion.article>
-                    );
-                  })}
-                </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </BentoCard>
               </motion.div>
-            );
-          })}
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>

@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function GPLogo({ size = 36, showText = false, className = "" }) {
   return (
     <div className={`gp-brand-logo ${className}`} style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>

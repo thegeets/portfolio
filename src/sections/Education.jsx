@@ -1,216 +1,98 @@
-import { motion } from "framer-motion";
-import {
-  GraduationCap,
-  Calendar,
-  School,
-  BookOpen,
-  Building2,
-  CheckCircle2,
-  Sparkles,
-  Code2,
-  Cpu,
-  Layers
-} from "lucide-react";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { GraduationCap, Code2, Calendar, MapPin } from "lucide-react";
+import BentoCard from "../components/BentoCard";
+import { journeyData } from "../data/education";
 
 export default function Education() {
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 60%"]
+  });
+  const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
   return (
-    <section id="education" className="section-container academic-journey-section">
-      {/* Section Header */}
-      <motion.div
-        className="section-header text-center"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.5 }}
-      >
-        <div className="section-badge">
-          <GraduationCap size={14} className="badge-icon" />
-          <span>Academic Background</span>
-        </div>
-        <h2 className="section-title">Academic Background</h2>
-        <p className="section-subtitle">
-          My educational journey and foundation
-        </p>
-      </motion.div>
+    <section id="journey" className="portfolio-section" aria-label="Education and Journey">
+      <div className="section-inner">
+        <motion.div
+          className="section-heading-block"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <span className="section-eyebrow">
+            <span className="eyebrow-num">05</span>
+            <span className="eyebrow-sep">/</span>
+            <span>EDUCATION &amp; JOURNEY</span>
+          </span>
+          <h2 className="section-title">Learning by building.</h2>
+          <p className="section-subtitle">
+            My academic path in computer science and authentic development milestones.
+          </p>
+        </motion.div>
 
-      {/* Academic Journey Path Container */}
-      <div className="academic-journey-wrapper">
-        {/* Ambient Subtle Glow */}
-        <div className="academic-ambient-glow" aria-hidden="true" />
+        <div className="timeline-shell" ref={timelineRef}>
+          {/* Animated Scroll-Linked Spine */}
+          <div className="timeline-track" aria-hidden="true">
+            <motion.div className="timeline-track-fill" style={{ scaleY: lineScaleY }} />
+          </div>
 
-        <div className="academic-journey-flow">
-          {/* ================================================================
-              MILESTONE 01: BACHELOR'S DEGREE (FEATURED HERO CARD)
-              ================================================================ */}
-          <motion.div
-            className="academic-milestone milestone-featured"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* Milestone Indicator Node */}
-            <div className="milestone-indicator-column">
-              <div className="milestone-node node-active">
-                <span className="milestone-number">01</span>
-                <span className="node-live-ring" aria-hidden="true" />
-              </div>
-              <div className="milestone-connector-line" aria-hidden="true">
-                <span className="connector-energy-pulse" />
-              </div>
-            </div>
-
-            {/* Milestone Card Content */}
-            <div className="academic-card card-featured">
-              <div className="academic-card-glass-shine" aria-hidden="true" />
-              <div className="academic-featured-glow" aria-hidden="true" />
-
-              {/* Top Meta Bar: Status & Badges */}
-              <div className="academic-card-top-bar">
-                <div className="academic-badges-group">
-                  <span className="academic-pill pill-live">
-                    <span className="pill-dot-pulse" />
-                    <span>Currently Studying — 6th Semester</span>
-                  </span>
-                  <span className="academic-pill pill-univ">
-                    <Building2 size={13} />
-                    <span>Tribhuvan University</span>
-                  </span>
-                </div>
-                <div className="academic-timeline-badge">
-                  <Calendar size={13} />
-                  <span>2080 B.S. – Present</span>
-                </div>
-              </div>
-
-              {/* Main Degree Title & Institution */}
-              <div className="academic-main-info">
-                <div className="academic-title-wrap">
-                  <h3 className="academic-degree-name">
-                    BSc CSIT
-                    <span className="academic-degree-full">
-                      (Bachelor of Science in Computer Science &amp; Information Technology)
-                    </span>
-                  </h3>
-                  <div className="academic-institution-row">
-                    <School size={16} className="institution-icon" />
-                    <span className="academic-college-name">SOCH College of IT</span>
-                    <span className="academic-divider">•</span>
-                    <span className="academic-location">Affiliated with Tribhuvan University</span>
+          <div className="timeline-items">
+            {journeyData.map((item, idx) => {
+              const Icon = item.tag === "DEVELOPMENT" ? Code2 : GraduationCap;
+              return (
+                <div key={item.id} className="timeline-row">
+                  <div className={`timeline-node ${item.isCurrent ? "is-current" : ""}`} aria-hidden="true">
+                    <Icon size={15} />
                   </div>
+
+                  <BentoCard
+                    className={`timeline-card ${item.isCurrent ? "timeline-card-current" : ""}`}
+                    delay={idx * 0.07}
+                    spotlightColor={
+                      item.isCurrent ? "rgba(139, 92, 246, 0.22)" : "rgba(56, 189, 248, 0.14)"
+                    }
+                  >
+                    <div className="timeline-card-top">
+                      <span className={`timeline-badge ${item.isCurrent ? "badge-live" : ""}`}>
+                        {item.isCurrent && <span className="status-beacon sm" aria-hidden="true" />}
+                        {item.tag}
+                      </span>
+                      <span className="timeline-period">
+                        <Calendar size={12} />
+                        <span>{item.period}</span>
+                      </span>
+                    </div>
+
+                    <h3 className="timeline-title">{item.title}</h3>
+
+                    <div className="timeline-org-row">
+                      <span className="timeline-org">{item.organization}</span>
+                      <span className="timeline-dot-sep">·</span>
+                      <span className="timeline-loc">
+                        <MapPin size={12} />
+                        <span>{item.location}</span>
+                      </span>
+                    </div>
+
+                    <p className="timeline-desc">{item.description}</p>
+
+                    <div className="expertise-tags">
+                      {item.highlights.map((tag) => (
+                        <span key={tag} className="glass-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </BentoCard>
                 </div>
-              </div>
-
-              {/* Degree Scope Description */}
-              <p className="academic-summary-text">
-                Pursuing comprehensive undergraduate computing studies with intensive focus on full-stack software architecture, data structures &amp; algorithms, database modeling, and modern web application development.
-              </p>
-
-              {/* Core Coursework & Focus Pillars */}
-              <div className="academic-curriculum-box">
-                <div className="curriculum-header">
-                  <BookOpen size={14} className="curriculum-icon" />
-                  <span className="curriculum-title">Key Academic Focus &amp; Coursework</span>
-                </div>
-                <div className="curriculum-tags-grid">
-                  <span className="curriculum-tag">
-                    <Code2 size={12} />
-                    <span>Web Technologies</span>
-                  </span>
-                  <span className="curriculum-tag">
-                    <Cpu size={12} />
-                    <span>Algorithms &amp; Data Structures</span>
-                  </span>
-                  <span className="curriculum-tag">
-                    <Layers size={12} />
-                    <span>Database Management (DBMS)</span>
-                  </span>
-                  <span className="curriculum-tag">
-                    <Sparkles size={12} />
-                    <span>Software Engineering Principles</span>
-                  </span>
-                  <span className="curriculum-tag">
-                    <CheckCircle2 size={12} />
-                    <span>Object-Oriented Programming (OOP)</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ================================================================
-              MILESTONE 02: HIGHER SECONDARY EDUCATION (FOUNDATION CARD)
-              ================================================================ */}
-          <motion.div
-            className="academic-milestone milestone-foundation"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.55, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {/* Milestone Indicator Node */}
-            <div className="milestone-indicator-column">
-              <div className="milestone-node node-foundation">
-                <span className="milestone-number">02</span>
-              </div>
-            </div>
-
-            {/* Milestone Card Content */}
-            <div className="academic-card card-foundation">
-              {/* Top Meta Bar */}
-              <div className="academic-card-top-bar">
-                <div className="academic-badges-group">
-                  <span className="academic-pill pill-completed">
-                    <CheckCircle2 size={13} />
-                    <span>Higher Secondary Foundation</span>
-                  </span>
-                  <span className="academic-pill pill-stream">
-                    <span>Science Stream</span>
-                  </span>
-                </div>
-                <span className="academic-level-label">Grade 11 &amp; 12</span>
-              </div>
-
-              {/* Main Degree Title & School */}
-              <div className="academic-main-info">
-                <div className="academic-title-wrap">
-                  <h3 className="academic-degree-name degree-secondary">
-                    Class 11–12
-                    <span className="academic-degree-full">
-                      (Higher Secondary Science &amp; Computer Foundation)
-                    </span>
-                  </h3>
-                  <div className="academic-institution-row">
-                    <School size={16} className="institution-icon text-muted" />
-                    <span className="academic-college-name">Balodaya Secondary School</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Description */}
-              <p className="academic-summary-text text-secondary-desc">
-                Completed secondary school education with academic grounding in computer science, physics, and advanced mathematics, forming the analytical and problem-solving foundation for engineering studies.
-              </p>
-
-              {/* Foundation Tags */}
-              <div className="academic-curriculum-box curriculum-compact">
-                <div className="curriculum-tags-grid">
-                  <span className="curriculum-tag tag-muted">
-                    <span>Computer Science Fundamentals</span>
-                  </span>
-                  <span className="curriculum-tag tag-muted">
-                    <span>Mathematics &amp; Logic</span>
-                  </span>
-                  <span className="curriculum-tag tag-muted">
-                    <span>Analytical Problem Solving</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
   );
 }
-
