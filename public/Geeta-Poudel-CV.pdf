@@ -1,14 +1,72 @@
 %PDF-1.4
-1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
-2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj
-3 0 obj<</Type/Page/MediaBox[0 0 612 792]/Parent 2 0 R/Resources<<>>>>endobj
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 3657 >>
+stream
+BT /F2 22 Tf 0.08 g 50 778 Td (Geeta Poudel) Tj ET
+BT /F1 12 Tf 0.28 g 50 756 Td (Full Stack MERN Stack Developer) Tj ET
+BT /F1 8.3 Tf 0.35 g 50 738 Td (Pokhara, Nepal  |  geetapoudel784@gmail.com  |  github.com/thegeets  |  linkedin.com/in/geeta-p-b24a5a3b8) Tj ET
+0.82 G 0.6 w 50 726 m 545 726 l S
+BT /F2 10 Tf 0.15 g 50 706 Td (PROFILE) Tj ET
+BT /F1 9.5 Tf 0.2 g 50 689 Td (BSc CSIT student at SOCH College of IT, Tribhuvan University, focused on building modern, responsive,) Tj ET
+BT /F1 9.5 Tf 0.2 g 50 675 Td (and reliable full-stack web applications using React.js, Node.js, Express.js, and MongoDB.) Tj ET
+BT /F2 10 Tf 0.15 g 50 646 Td (EDUCATION) Tj ET
+BT /F2 9.5 Tf 0.15 g 50 629 Td (Bachelor of Science in Computer Science & Information Technology \(BSc CSIT\)) Tj ET
+BT /F1 9 Tf 0.32 g 50 615 Td (SOCH College of IT, Tribhuvan University, Pokhara, Nepal  |  2080 BS - Present \(6th Semester\)) Tj ET
+BT /F2 9.5 Tf 0.15 g 50 595 Td (Higher Secondary Education \(+2 Science & Computing\)) Tj ET
+BT /F1 9 Tf 0.32 g 50 581 Td (Balodaya Secondary School  |  Completed) Tj ET
+BT /F2 10 Tf 0.15 g 50 552 Td (TECHNICAL SKILLS) Tj ET
+BT /F1 9.2 Tf 0.2 g 50 535 Td (Frontend:   React.js, JavaScript \(ES6+\), HTML5, CSS3, Tailwind CSS, Responsive Web Design) Tj ET
+BT /F1 9.2 Tf 0.2 g 50 520 Td (Backend:    Node.js, Express.js, REST APIs) Tj ET
+BT /F1 9.2 Tf 0.2 g 50 505 Td (Database:   MongoDB, Mongoose) Tj ET
+BT /F1 9.2 Tf 0.2 g 50 490 Td (Tools:      Git, GitHub, VS Code, Postman, Vercel, Render) Tj ET
+BT /F2 10 Tf 0.15 g 50 460 Td (SELECTED PROJECTS) Tj ET
+BT /F2 9.2 Tf 0.15 g 50 442 Td (1. Phewa Glow  \(https://phewa-glow.vercel.app/\)) Tj ET
+BT /F1 8.6 Tf 0.24 g 62 429 Td (Full-stack beauty & skincare e-commerce platform with browsing, cart, auth, orders & admin dashboard.) Tj ET
+BT /F1 8.2 Tf 0.36 g 62 417 Td (Tech: React.js, Node.js, Express.js, MongoDB, JavaScript, REST APIs) Tj ET
+BT /F2 9.2 Tf 0.15 g 50 398 Td (2. Smart College Complaint System  \(https://smart-college-complaint-system-mu.vercel.app/\)) Tj ET
+BT /F1 8.6 Tf 0.24 g 62 385 Td (Student complaint submission and 4-stage tracking portal with student and admin dashboards.) Tj ET
+BT /F1 8.2 Tf 0.36 g 62 373 Td (Tech: React.js, Node.js, Express.js, MongoDB, JavaScript, REST APIs) Tj ET
+BT /F2 9.2 Tf 0.15 g 50 354 Td (3. Citizen Issue Reporting Portal  \(https://client-geets.vercel.app/\)) Tj ET
+BT /F1 8.6 Tf 0.24 g 62 341 Td (Municipal grievance platform for reporting public issues, tracking status, and admin resolution.) Tj ET
+BT /F1 8.2 Tf 0.36 g 62 329 Td (Tech: React, Node.js, Express.js, MongoDB) Tj ET
+BT /F2 9.2 Tf 0.15 g 50 310 Td (4. Developer Portfolio  \(https://thegeets.github.io/portfolio/\)) Tj ET
+BT /F1 8.6 Tf 0.24 g 62 297 Td (Personal portfolio web application showcasing full-stack projects, skills, and credentials.) Tj ET
+BT /F1 8.2 Tf 0.36 g 62 285 Td (Tech: React, JavaScript, Vite, Framer Motion, CSS3) Tj ET
+BT /F2 9.2 Tf 0.15 g 50 266 Td (5. Weather App  \(https://thegeets.github.io/weather-app/\)) Tj ET
+BT /F1 8.6 Tf 0.24 g 62 253 Td (Real-time city weather lookup app displaying temperature, humidity, wind, and feels-like data.) Tj ET
+BT /F1 8.2 Tf 0.36 g 62 241 Td (Tech: HTML5, CSS3, JavaScript, Weather API) Tj ET
+BT /F2 10 Tf 0.15 g 50 214 Td (CERTIFICATIONS) Tj ET
+BT /F1 9 Tf 0.2 g 50 197 Td (- Full Stack Developer \(Full-Stack Web Engineering Certification\)) Tj ET
+BT /F1 9 Tf 0.2 g 50 183 Td (- Getting Started with Node.js \(Node.js Backend Development Certification\)) Tj ET
+BT /F1 8.8 Tf 0.2 g 50 169 Td (- Responsive Web Design \(freeCodeCamp - freecodecamp.org/certification/thegeets/responsive-web-design\)) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
 xref
-0 4
+0 7
 0000000000 65535 f 
 0000000009 00000 n 
-0000000056 00000 n 
-0000000111 00000 n 
-trailer<</Size 4/Root 1 0 R>>
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000003960 00000 n 
+0000004030 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
 startxref
-190
+4105
 %%EOF

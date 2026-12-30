@@ -738,9 +738,8 @@
   left: 50%;
   bottom: -24px;
   transform: translateX(-50%);
-  width: 148%;
+  width: 150vw;
   min-width: 1200px;
-  max-width: 2400px;
   height: 280px;
   pointer-events: none;
   z-index: 1;
@@ -891,7 +890,16 @@
 .about-bio-card .bento-card-inner {
   padding: 34px;
   display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.about-cv-row {
+  display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .bio-paragraphs {
@@ -2563,6 +2571,12 @@
 }
 
 /* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1220px) {
+  .hero-float-glyph {
+    display: none;
+  }
+}
+
 @media (max-width: 1080px) {
   .about-bento-grid,
   .contact-bento-grid,
@@ -2706,5 +2720,36 @@
     width: 38px;
     height: 38px;
     opacity: 0.85;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-section {
+    padding: 92px 14px 72px;
+  }
+
+  .hero-intro-pill {
+    margin-bottom: 16px;
+    font-size: 0.82rem;
+    padding: 6px 14px;
+  }
+
+  .hero-headline {
+    margin-bottom: 14px;
+  }
+
+  .hero-role-rotator {
+    margin-bottom: 14px;
+  }
+
+  .hero-summary {
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-bottom: 16px;
   }
 }

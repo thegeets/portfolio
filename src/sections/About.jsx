@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { MapPin, GraduationCap, Code2, Sparkles } from "lucide-react";
+import { MapPin, GraduationCap, Code2, Sparkles, Download } from "lucide-react";
 import BentoCard from "../components/BentoCard";
 import { personalInfo } from "../data/personalInfo";
 import profilePhoto from "../assets/geeta-profile.jpg";
@@ -56,6 +56,16 @@ export default function About() {
                     {paragraph}
                   </p>
                 ))}
+              </div>
+              <div className="about-cv-row">
+                <a
+                  href={`${import.meta.env.BASE_URL}Geeta-Poudel-CV.pdf`}
+                  download="Geeta-Poudel-CV.pdf"
+                  className="btn-glass-secondary btn-sm"
+                >
+                  <Download size={15} />
+                  <span>Download Resume (PDF)</span>
+                </a>
               </div>
             </BentoCard>
 
